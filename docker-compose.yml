@@ -1,0 +1,8 @@
+services:
+  waleed-veeam-mcps:
+    image: waleed-veeam-mcps:latest
+    env_file: .env
+    ports:
+      - "8801:8801"   # VBR MCP (streamable HTTP, /mcp)
+      - "8802:8802"   # Veeam ONE MCP (streamable HTTP, /mcp)
+    restart: unless-stopped

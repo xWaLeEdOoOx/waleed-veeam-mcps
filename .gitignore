@@ -1,0 +1,10 @@
+# Build context (assembled from sibling repos)
+sources/
+
+# Secrets & local config
+.env
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
