@@ -25,6 +25,20 @@ docker compose up -d
 `../waleed-vone-mcp`) and clones them if missing (public clones only — for
 private repos use a clone you already have, or a deploy token).
 
+### Choosing the API versions
+
+Match each server's API version to your Veeam releases (`VONE_API_VERSION`;
+the VBR server pins 1.3-rev1 which covers 13.0.1+):
+
+| Product | Version | API version |
+|---|---|---|
+| Veeam ONE | 13.2+ | 2.4 |
+| Veeam ONE | 13.1 | 2.3 |
+| Veeam ONE | 13.0 | 2.2 |
+| VBR | 13.0.1+ | 1.3-rev1 |
+
+A mismatch returns `UnsupportedApiVersion` (400) naming what the server supports.
+
 ## MetaMCP registration
 
 Point two upstreams at the same container:
