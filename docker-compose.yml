@@ -6,3 +6,17 @@ services:
       - "8801:8801"   # VBR MCP (streamable HTTP, /mcp)
       - "8802:8802"   # Veeam ONE MCP (streamable HTTP, /mcp)
     restart: unless-stopped
+    networks:
+      # Join an existing network (e.g. craftnet) so MetaMCP can reach the
+      # servers by container name, and to avoid hosts whose Docker default
+      # address pools are exhausted. To auto-create a network instead,
+      # replace with an explicit free subnet, e.g.:
+      #   networks:
+      #     default:
+      #       ipam:
+      #         driver: default
+      #         config:
+      #           - subnet: 172.30.99.0/24
+      default:
+        name: craftnet
+        external: true
